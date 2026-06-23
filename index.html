@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Evelyn &amp; Julian | A Wedding Story</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Source+Sans+3:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "inverse-surface": "#2f312f",
+                    "on-primary-container": "#70665b",
+                    "on-tertiary-fixed-variant": "#394b3f",
+                    "on-tertiary-container": "#596b5f",
+                    "primary-fixed-dim": "#d1c4b8",
+                    "outline": "#7e766e",
+                    "secondary": "#7c5450",
+                    "inverse-on-surface": "#f2f1ee",
+                    "surface": "#faf9f6",
+                    "tertiary": "#516356",
+                    "on-surface-variant": "#4c463f",
+                    "on-tertiary-fixed": "#0e1f15",
+                    "on-secondary": "#ffffff",
+                    "surface-container-highest": "#e3e2e0",
+                    "surface-container-high": "#e9e8e5",
+                    "secondary-container": "#ffcbc6",
+                    "on-secondary-fixed-variant": "#623d3a",
+                    "inverse-primary": "#d1c4b8",
+                    "background": "#faf9f6",
+                    "tertiary-container": "#d8ecdc",
+                    "primary-container": "#f3e5d8",
+                    "surface-container-lowest": "#ffffff",
+                    "on-background": "#1a1c1a",
+                    "tertiary-fixed-dim": "#b8cbbc",
+                    "primary-fixed": "#eee0d3",
+                    "primary": "#665d53",
+                    "surface-variant": "#e3e2e0",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-tint": "#665d53",
+                    "surface-container-low": "#f4f3f1",
+                    "on-secondary-fixed": "#2f1311",
+                    "secondary-fixed": "#ffdad6",
+                    "surface-container": "#efeeeb",
+                    "on-primary-fixed-variant": "#4e453c",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#faf9f6",
+                    "tertiary-fixed": "#d4e7d8",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed-dim": "#eebab5",
+                    "on-surface": "#1a1c1a",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#cfc5bc",
+                    "on-secondary-container": "#7b534f",
+                    "on-primary-fixed": "#211a13",
+                    "surface-dim": "#dbdad7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap": "clamp(5rem, 10vw, 14rem)",
+                    "stack-sm": "1rem",
+                    "stack-md": "2rem",
+                    "margin-mobile": "clamp(1rem, 4vw, 1.5rem)",
+                    "container-max": "1200px",
+                    "gutter": "2rem"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "label-caps": ["Source Sans 3"],
+                    "headline-sm": ["Playfair Display"],
+                    "body-md": ["Source Sans 3"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Source Sans 3"]
+            },
+            "fontSize": {
+                    "headline-md": ["36px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.25em", "fontWeight": "600"}],
+                    "headline-sm": ["28px", {"lineHeight": "1.4", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg-mobile": ["clamp(2.5rem, 8vw, 3.75rem)", {"lineHeight": "1.15", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                    "display-lg": ["clamp(4.5rem, 9vw, 5.5rem)", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.8", "letterSpacing": "0.01em", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        html {
+            scroll-padding-top: 5rem;
+        }
+        body {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .botanical-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            width: 100%;
+            margin: 5rem 0;
+        }
+        .botanical-line {
+            height: 1px;
+            flex-grow: 1;
+            background: linear-gradient(to right, transparent, #cfc5bc, transparent);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(250, 249, 246, 0.05) 0%, rgba(250, 249, 246, 0.5) 70%, rgba(250, 249, 246, 1) 100%);
+        }
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid { column-count: 2; }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid { column-count: 3; }
+        }
+        .timeline-path {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, #cfc5bc 10%, #cfc5bc 90%, transparent);
+            transform: translateX(-50%);
+        }
+        @media (max-width: 768px) {
+            .timeline-path { left: 24px; transform: none; }
+        }
+        @media (max-width: 767px) {
+            .botanical-divider {
+                gap: 1rem;
+                margin: 2.5rem 0;
+            }
+            .reveal {
+                transform: translateY(18px);
+                transition-duration: 0.8s;
+            }
+            .mobile-bottom-nav {
+                padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+            }
+            .mobile-timeline-item {
+                padding-left: 3.75rem;
+                min-height: 3rem;
+            }
+            .mobile-party-item {
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            .mobile-party-item .portrait {
+                width: 4.5rem;
+                height: 4.5rem;
+                flex-shrink: 0;
+            }
+            .footer-safe-space {
+                padding-bottom: 8rem;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal,
+            .group *,
+            .animate-bounce {
+                transition: none !important;
+                animation: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<div class="fixed inset-x-0 top-0 z-30 hidden md:block">
+<div class="mx-auto mt-5 flex w-[min(92%,1100px)] items-center justify-between rounded-full border border-white/30 bg-white/70 px-6 py-3 backdrop-blur-md shadow-[0_20px_60px_rgba(102,93,83,0.12)]">
+<a class="font-label-caps text-[11px] tracking-[0.35em] uppercase text-primary" href="#home">Evelyn &amp; Julian</a>
+<div class="flex items-center gap-6 text-[11px] uppercase tracking-[0.25em] text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#story">Story</a>
+<a class="hover:text-primary transition-colors" href="#timeline">Timeline</a>
+<a class="hover:text-primary transition-colors" href="#events">Events</a>
+<a class="hover:text-primary transition-colors" href="#rsvp">RSVP</a>
+</div>
+</div>
+</div>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex flex-col items-center justify-center px-margin-mobile overflow-hidden pt-24 pb-20" id="home">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center scale-105" data-alt="Main Wedding Portrait" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCtAEoFDxOVP8FfqlhneCuwRGqmwpctOho1ZormactdVw5C8cp0h0IXyyKfZM5jy7rv6rqMYYJtT9hZz4f-9Cb--SRC365PGCm1QkA7Vh1DpBdgywuXDSYiG3FLoGkefAjnPX2r2l_OsDjvI5sUm7iZtOLEoNKVfwKJXi8rWFY6jfMBxHH7mnEJ8L7s0LKsLUGdfikF63qQflid-P5y9EMOqd3YJ1l8k5qUbbWZC-KATB2mySzCzMoNocH7LDJg9fd9HtGHzyMLFck')"></div>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 text-center max-w-4xl px-4 flex flex-col items-center">
+<div class="reveal">
+<p class="font-label-caps text-[10px] sm:text-label-caps uppercase tracking-[0.45em] sm:tracking-[0.6em] mb-6 sm:mb-10 text-primary">A Love Beyond Measure</p>
+<h1 class="font-display-lg text-[clamp(3.2rem,14vw,5.5rem)] md:text-display-lg mb-6 sm:mb-8 text-on-surface leading-[0.98]">Evelyn &amp; Julian</h1>
+<p class="font-headline-sm text-[1.25rem] sm:text-headline-sm italic mb-10 sm:mb-14 text-secondary opacity-80">Celebrate our story and the journey ahead</p>
+<div class="flex justify-center items-center gap-4 sm:gap-10 text-primary/60 w-full max-w-md">
+<span class="w-full h-px bg-outline-variant/30"></span>
+<span class="font-label-caps text-label-caps tracking-[0.4em] uppercase">09 . 14 . 24</span>
+<span class="w-full h-px bg-outline-variant/30"></span>
+</div>
+<div class="mt-10 sm:mt-14 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
+<a class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-[11px] uppercase tracking-[0.3em] text-on-primary shadow-lg transition hover:bg-secondary" href="#rsvp">RSVP Now</a>
+<a class="inline-flex items-center justify-center rounded-full border border-primary/25 bg-white/50 px-6 py-3 text-[11px] uppercase tracking-[0.3em] text-primary backdrop-blur-sm transition hover:bg-white/80" href="#timeline">See Timeline</a>
+</div>
+<div class="mt-12 sm:mt-20 animate-bounce opacity-20">
+<span class="material-symbols-outlined text-5xl font-extralight">south</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Story Section -->
+<section class="py-section-gap px-margin-mobile md:px-0 bg-surface overflow-hidden" id="story">
+<div class="max-w-container-max mx-auto">
+<div class="text-center mb-40 reveal">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.4em] text-secondary">The Narrative</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mt-6 italic">Our Journey</h2>
+<div class="botanical-divider !my-12">
+<div class="botanical-line"></div>
+<span class="material-symbols-outlined text-primary/40 text-3xl">park</span>
+<div class="botanical-line"></div>
+</div>
+</div>
+<!-- Chapter 1: The Encounter -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-20 items-center mb-60">
+<div class="md:col-span-7 reveal">
+<div class="relative group overflow-hidden shadow-2xl">
+<div class="aspect-[4/5] bg-cover bg-center transition-transform duration-1000 group-hover:scale-105" data-alt="Candid moment" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDgu3ro2fOr4wZMyW7LxTvijna3P-fG2_CaAEUV9_2KGtkmaqQdnxeb0KOdPLYPeILRWXioSabMbGEwHhc-iay2Z_VU57QN1m_8npLru3FNXA4X-JOzdOwLlnBKGETYjsK4LCB3Rz_RoJ-vgixKRHP1rqx8CGIKGhFwGLdPDhTPKrLFfmH7Ib1Um9kocYUwMmAS22Occ_1-is9UZWP70q-A1dzRl2bFdK5-6jLdXocG2Y6QtrXm0ZCzDvPk-SE8KXVceAeAAsSPzi4')"></div>
+<div class="absolute inset-0 border-[30px] border-white/10 pointer-events-none"></div>
+</div>
+</div>
+<div class="md:col-span-5 reveal">
+<span class="font-label-caps text-[11px] uppercase text-primary-fixed-dim mb-6 block tracking-widest">Chapter One — 2014</span>
+<h3 class="font-headline-md text-headline-md mb-10 italic">A Rain-Slicked Tuesday</h3>
+<p class="font-body-lg text-body-lg mb-12 text-on-surface-variant leading-relaxed opacity-90">
+                    Fate arrived under a striped umbrella on a rainy afternoon in Soho. A missed train led to a shared awning, which led to a conversation that hasn't ended in ten years.
+                </p>
+<div class="h-px w-32 bg-primary/20"></div>
+</div>
+</div>
+<!-- Chapter 2: The Foundation -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-20 items-center mb-60">
+<div class="md:col-span-5 md:order-1 reveal">
+<span class="font-label-caps text-[11px] uppercase text-primary-fixed-dim mb-6 block tracking-widest">Chapter Two — 2019</span>
+<h3 class="font-headline-md text-headline-md mb-10 italic">Building Our World</h3>
+<p class="font-body-lg text-body-lg mb-12 text-on-surface-variant leading-relaxed opacity-90">
+                    From backpacking through the Dolomites to signing our first lease in Brooklyn, we've learned that "home" is a mobile concept—one that exists wherever the other is standing.
+                </p>
+<div class="grid grid-cols-2 gap-6 mt-12">
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/20">
+<p class="font-display-lg text-primary/30 italic text-3xl mb-3">2017</p>
+<p class="font-label-caps text-[11px] uppercase text-secondary tracking-widest">The First Trip</p>
+</div>
+<div class="bg-surface-container-low p-8 border-l-2 border-primary/20">
+<p class="font-display-lg text-primary/30 italic text-3xl mb-3">2021</p>
+<p class="font-label-caps text-[11px] uppercase text-secondary tracking-widest">The Rescue Pup</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-7 md:col-start-6 md:order-2 reveal">
+<div class="aspect-video bg-cover bg-center shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Travel memory" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCPyFwLuQl5bpeKAvDgaZ20CRmEOCsm-S8vUVnnLRk7K50ZkM6Jr-TTQjlBrP4oujyKuZLKSUWCy-m_4wb8i7ovnfZLiQTjmI1R81EIS3yVtpTuMiPkXP0TkwucSZTUmsqNioS_0WZOsmzPpskjNkjZxqWl0Qs0MZnlsN9tiRJZFN2V6nDgKXTwlbzxH5UIBicVcgQy72BWHfaSDeQMNgUXjAaZCbECZp3WEvEl8xnqN26F-s_S1sdJQ68DtWGCmxb0ExOvQz2OIEA')"></div>
+</div>
+</div>
+<!-- Quote Break -->
+<div class="max-w-4xl mx-auto text-center reveal py-20">
+<span class="material-symbols-outlined text-primary/20 text-5xl mb-8">format_quote</span>
+<p class="font-display-lg text-headline-md md:text-display-lg-mobile mb-10 italic text-on-surface opacity-90 leading-tight">
+                "Among the olive groves of Florence, we promised to walk through all the seasons of life together."
+            </p>
+<div class="botanical-divider !my-10">
+<div class="botanical-line"></div>
+<span class="material-symbols-outlined text-primary text-2xl">favorite</span>
+<div class="botanical-line"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline Section -->
+<section class="py-section-gap bg-surface-container-low relative overflow-hidden" id="timeline">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="text-center mb-32 reveal">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.4em] text-secondary">The Schedule</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mt-6 italic">Timeline of the Day</h2>
+</div>
+<div class="relative max-w-4xl mx-auto py-12">
+<div class="timeline-path"></div>
+<!-- Milestone 1 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 mb-16 md:mb-24 reveal group">
+<div class="mobile-timeline-item md:text-right flex flex-col justify-center">
+<p class="font-label-caps text-primary tracking-widest mb-2">02:00 PM</p>
+<h3 class="font-headline-sm italic">The Ceremony</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Vows and rings at St. Jude's Chapel.</p>
+</div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 bg-surface border border-outline-variant rounded-full items-center justify-center z-10 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-xl">church</span>
+</div>
+<div class="flex items-center md:pl-12 absolute left-0 top-0 md:static">
+<span class="md:hidden w-10 h-10 bg-surface border border-outline-variant rounded-full flex items-center justify-center mr-4"><span class="material-symbols-outlined text-sm">church</span></span>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 mb-16 md:mb-24 reveal group">
+<div class="mobile-timeline-item md:order-2 flex flex-col justify-center">
+<p class="font-label-caps text-primary tracking-widest mb-2">04:00 PM</p>
+<h3 class="font-headline-sm italic">Cocktail Hour</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Drinks and Hors d'oeuvres on the North Lawn.</p>
+</div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 bg-surface border border-outline-variant rounded-full items-center justify-center z-10 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-xl">local_bar</span>
+</div>
+<div class="flex items-center md:order-1 absolute left-0 top-0 md:static">
+<span class="md:hidden w-10 h-10 bg-surface border border-outline-variant rounded-full flex items-center justify-center mr-4"><span class="material-symbols-outlined text-sm">local_bar</span></span>
+</div>
+</div>
+<!-- Milestone 3 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 mb-16 md:mb-24 reveal group">
+<div class="mobile-timeline-item md:text-right flex flex-col justify-center">
+<p class="font-label-caps text-primary tracking-widest mb-2">05:30 PM</p>
+<h3 class="font-headline-sm italic">Dinner &amp; Toasts</h3>
+<p class="font-body-md text-on-surface-variant mt-4">A curated seasonal menu in the Glass Pavilion.</p>
+</div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 bg-surface border border-outline-variant rounded-full items-center justify-center z-10 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-xl">restaurant</span>
+</div>
+<div class="flex items-center absolute left-0 top-0 md:static">
+<span class="md:hidden w-10 h-10 bg-surface border border-outline-variant rounded-full flex items-center justify-center mr-4"><span class="material-symbols-outlined text-sm">restaurant</span></span>
+</div>
+</div>
+<!-- Milestone 4 -->
+<div class="relative grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 mb-8 reveal group">
+<div class="mobile-timeline-item md:order-2 flex flex-col justify-center">
+<p class="font-label-caps text-primary tracking-widest mb-2">08:00 PM</p>
+<h3 class="font-headline-sm italic">Dancing &amp; Cake</h3>
+<p class="font-body-md text-on-surface-variant mt-4">Celebrating until the stars come out.</p>
+</div>
+<div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-12 h-12 bg-surface border border-outline-variant rounded-full items-center justify-center z-10 group-hover:bg-primary group-hover:text-on-primary transition-colors duration-500">
+<span class="material-symbols-outlined text-xl">nightlight</span>
+</div>
+<div class="flex items-center md:order-1 absolute left-0 top-0 md:static">
+<span class="md:hidden w-10 h-10 bg-surface border border-outline-variant rounded-full flex items-center justify-center mr-4"><span class="material-symbols-outlined text-sm">nightlight</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Celebration Details -->
+<section class="py-section-gap bg-surface overflow-hidden" id="events">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-32">
+<!-- Ceremony -->
+<div class="reveal">
+<div class="relative mb-12">
+<div class="aspect-[16/10] overflow-hidden shadow-2xl">
+<img alt="Ceremony Venue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-[2s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd_naAwAmjPhIXyySxEURHJAXrEv21Pv0q21A3HlkLPsx45wE4G53rbdvfRkqkO6LTFufr-kTthpSvjBvAJb3-gobEXNvuV1eP7hvNxmHUXH36DD6NYVgh0IVSDXun92Lmv512Zdk5SxlOdvxk2ynUM-eILlRi6uziiov_pkG-FsrLs07SiwySnLJSOb9r9_F32RXVO7www05b2EV1vZYCQcFf69r5nwCABUqnBGN1Bkt6tdgF_NN3KpI498ZSyi7QJS3d2UufYJI"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary-container/20 -z-10"></div>
+</div>
+<div class="px-4">
+<p class="font-label-caps text-label-caps uppercase text-primary tracking-[0.3em] mb-6">The Ceremony</p>
+<h3 class="font-display-lg text-headline-md mb-8 italic">St. Jude's Chapel</h3>
+<div class="space-y-6 text-on-surface-variant border-l border-outline-variant/30 pl-8">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-secondary/60">schedule</span>
+<p class="font-body-md">02:00 PM Arrival</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-secondary/60">location_on</span>
+<p class="font-body-md">42 Cathedral Row, Willow Creek</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Reception -->
+<div class="reveal">
+<div class="relative mb-12">
+<div class="aspect-[16/10] overflow-hidden shadow-2xl">
+<img alt="Reception Venue" class="w-full h-full object-cover hover:scale-105 transition-transform duration-[2s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMhtG2K3i0mvcpqXpwR77Ok5C7mU_YrGVgyGaj51xvYR9qQAA-tCeaFtnRG7mUu2xXD-RqFyhimLpUJCUCZKiQcIT9TALppHDhCpm8hIDK_BPJBx8RVNPOuhl0hFMPVrpBTPvbq4pqwIpgeNTjhMu5FuIOIa1q2CwSajwhHxa4YRQiRvPkT7YAFVLUA2MFXsDv-jwabMSp02X1ei4cimIFaf037uIMFHAfzut7GNVzdseLyOp7vEXm5GkB6SfLrYB2_X4pMmIy604"/>
+</div>
+<div class="absolute -top-6 -left-6 w-32 h-32 bg-secondary/10 -z-10"></div>
+</div>
+<div class="px-4">
+<p class="font-label-caps text-label-caps uppercase text-primary tracking-[0.3em] mb-6">The Reception</p>
+<h3 class="font-display-lg text-headline-md mb-8 italic">The Glass Pavilion</h3>
+<div class="space-y-6 text-on-surface-variant border-l border-outline-variant/30 pl-8">
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-secondary/60">celebration</span>
+<p class="font-body-md">Cocktails, Dinner &amp; Dancing</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-secondary/60">schedule</span>
+<p class="font-body-md">Until the stroke of midnight</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Wedding Party Section -->
+<section class="py-section-gap bg-surface-container-highest/30 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="text-center mb-32 reveal">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.4em] text-secondary">The Loved Ones</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mt-6 italic">Wedding Party</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-32">
+<!-- Bridesmaids -->
+<div class="space-y-16 reveal">
+<h3 class="font-label-caps text-sm tracking-[0.5em] uppercase text-center border-b border-outline-variant/30 pb-6 mb-12">Bridesmaids</h3>
+<div class="space-y-12">
+<div class="mobile-party-item flex items-center gap-10 group">
+<div class="portrait w-32 h-32 rounded-full overflow-hidden border-2 border-surface-container grayscale group-hover:grayscale-0 transition-all duration-700 shadow-lg">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAefM8Kw70TduFOu1PGmtNLKQY7otiGYZsSmzPYXzkU3yfOxMXYrPXgDp-YAjelhLAJD5ekH4-Z13zn0r5MMhhSuB8tNy98cuGAt9PGdCWNww38ItrqYCZKdkHb_urXwBWM7AN1bOgUSfwMDgYp6nOubGfmXqRz077k5WkK5Q1wfxO-pYn5DUyx30zneqPOjUtThLpYUf-4h96IvQcLuABhQeMdYI12DvZl9ejmA2v9jFqiGuRyAS0LxxJ8AB2nq5IucQSitNLSskQ"/>
+</div>
+<div>
+<p class="font-headline-sm italic">Isabella Vane</p>
+<p class="font-label-caps text-[10px] uppercase text-primary tracking-widest mt-1">Maid of Honor &amp; Sister</p>
+</div>
+</div>
+<div class="mobile-party-item flex items-center gap-10 group">
+<div class="portrait w-32 h-32 rounded-full overflow-hidden border-2 border-surface-container grayscale group-hover:grayscale-0 transition-all duration-700 shadow-lg">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_6xADdoi7_6k7Tzs7F5X-nK9yAnmReqxIgqbqIs30q-UOptSPz7Htgt4VMv_jV8genai2H46sT0wtuuEOLNV36XOejVVJ5DqsIyEo6mMswxReDv1Pv-CnH0nHAZsryijEdQcA-9oCHiDcyp6ZCdjlJCVVlGb9AUlNRlziCrrrfyPaRGUiaE1v2O0NnZGy4nPYBoINxOiT2jij2SP4X3cADctQ21t632yF0aCE57DA_nbF3U3Qcn6zPqCbkfX4rn_SEeXhaycPt-k"/>
+</div>
+<div>
+<p class="font-headline-sm italic">Elena Rossi</p>
+<p class="font-label-caps text-[10px] uppercase text-primary tracking-widest mt-1">The Childhood Friend</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Groomsmen -->
+<div class="space-y-16 reveal">
+<h3 class="font-label-caps text-sm tracking-[0.5em] uppercase text-center border-b border-outline-variant/30 pb-6 mb-12">Groomsmen</h3>
+<div class="space-y-12">
+<div class="mobile-party-item flex items-center gap-10 group">
+<div class="portrait w-32 h-32 rounded-full overflow-hidden border-2 border-surface-container grayscale group-hover:grayscale-0 transition-all duration-700 shadow-lg">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHo2jFsL1UV4OI5jOCq_sVDEVc-vSmKPcmBwmrNHujoiv6n5NvaJx_EqvAPPq0B4YSuZZeJaJMluB50i9EFt6Is8H0mxOX-lg3yEZ9M0f5eXxzieADJyzgYNHucmLIB8ZIUFp2cFaRZfxf6HCARsMjEOUSmkk6u92BOkZ8MuMJEe1_EOT_4NwjZJEP9PAadkTFUdhSOXrVksCEDohQAeNaZwmhGypPgUzI5POZn7Vn2dVHoSf1P1d2EDWTy2lpKpNaq4fGX6bOvyI"/>
+</div>
+<div>
+<p class="font-headline-sm italic">Marcus Thorne</p>
+<p class="font-label-caps text-[10px] uppercase text-primary tracking-widest mt-1">Best Man</p>
+</div>
+</div>
+<div class="mobile-party-item flex items-center gap-10 group">
+<div class="portrait w-32 h-32 rounded-full overflow-hidden border-2 border-surface-container grayscale group-hover:grayscale-0 transition-all duration-700 shadow-lg">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGIOn0uz4w7zVTdPGEd4OiTGY775TjeDj_Y17rjnvPDLPbcchSCesqWQ4vMTvQfQ2C3IiY8wkOLWzfKYxbHN7qREXS_OfS1Lx1sERwwQsp7RDwK78mxyHENkeSUm9-VKiTKovB2_8SnuxgXkBfx4bzneWuJmJJEIMLgvrlu69x_hm9_mngEVF7Q03DxYjmVu41ds42vAnXKiwA4aJ2duyj3H3SIvHMziqnoaCMx3PksEPjpzd-gCMj3dm8bgjWl4PyKlvQidSmpeg"/>
+</div>
+<div>
+<p class="font-headline-sm italic">Julian St. James</p>
+<p class="font-label-caps text-[10px] uppercase text-primary tracking-widest mt-1">Brother of the Groom</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Moments Captured Gallery -->
+<section class="py-section-gap bg-surface">
+<div class="max-w-[1400px] mx-auto px-margin-mobile">
+<div class="text-center mb-32 reveal">
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile italic">Moments Captured</h2>
+<div class="botanical-divider !my-8 max-w-[200px] mx-auto">
+<div class="botanical-line"></div>
+<span class="material-symbols-outlined text-primary/30 text-xl">camera</span>
+<div class="botanical-line"></div>
+</div>
+</div>
+<div class="masonry-grid">
+<div class="masonry-item reveal">
+<img alt="Gallery image" class="w-full h-auto shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1iPhonye1fEk29OChvpvnHZb4QtrcLlkp_bau7BbmX32ump3EUOp4j4MB682NydxYhE1Zvx7DVomTvFiXei0sMIuNfvf30SuE1nYqWDSW2LiOvx-x3yryStB_Dv4Hye0V8y6YFBDLxqFmVGkIUkZ9wq3j8L3s1O9jrwHPk-f2jFVeFk95w9zMD28dd788JQRBaARPGm6Pf2MZ0m0fd0rsbAksFoqqSwnxAq6aUuIFD5nZepyXnf9FK4fALFTRC7nRMnngsjuCN34"/>
+</div>
+<div class="masonry-item reveal">
+<img alt="Gallery image" class="w-full h-auto shadow-md grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAptFug_yWprwMT_3Gc8AgPJoX5ebW8z2zhcjPkNmrtQmjCH9hncv06grgESW0FojbxG7aY8kxW7HCZN9hWgOmNWCdrIoLayGcm6Bk00i0aZm_38EniRa2QzazpkSj3DP-eUaOtu124GLb_8rcqhXX-p3nYabjAhtqx4dBkIT74fWz5mQuOgr4jmrHcd4JQ5bZ6Y-hjGD8VLIoOgvlTkGf7r9E-iRHEvMnJlmX3gi3oMu7TOkwLrE25e9RaraX3jkaZ9SBmcOx3tg8"/>
+</div>
+<div class="masonry-item reveal">
+<img alt="Gallery image" class="w-full h-auto shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHo2jFsL1UV4OI5jOCq_sVDEVc-vSmKPcmBwmrNHujoiv6n5NvaJx_EqvAPPq0B4YSuZZeJaJMluB50i9EFt6Is8H0mxOX-lg3yEZ9M0f5eXxzieADJyzgYNHucmLIB8ZIUFp2cFaRZfxf6HCARsMjEOUSmkk6u92BOkZ8MuMJEe1_EOT_4NwjZJEP9PAadkTFUdhSOXrVksCEDohQAeNaZwmhGypPgUzI5POZn7Vn2dVHoSf1P1d2EDWTy2lpKpNaq4fGX6bOvyI"/>
+</div>
+<div class="masonry-item reveal">
+<img alt="Gallery image" class="w-full h-auto shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6jg5rS3b1qNHTVcCuL5QvfZyxzZju-t5vOBW0dblmXuHJqbkgtInvB0AOat5o5Xz_sJlnHKE8IiRmgWxHy8ZsuWn-NP9uNuLlXTY1fKy5VNZMybgRCfvRSDP0fjL5YlFjq04Jvhw6QEIfSgNPCZZTD2BPVYPmwImY6jIM9QfzUeQIta9QLEUE06k7P5XgGPSuu_kU3wkZau4IVh12Uh5UpaEgAFbPQWzDdGAIw1II2UO-oX-Sr_xUV8FMfDvvNz7vyTZ7k6Lig9M"/>
+</div>
+<div class="masonry-item reveal">
+<div class="aspect-[4/5] bg-primary-container/20 flex flex-col items-center justify-center p-12 text-center shadow-md">
+<span class="font-display-lg text-4xl italic text-primary/40 mb-4">"Forever is composed of nows."</span>
+<span class="font-label-caps text-[10px] tracking-widest">— Emily Dickinson</span>
+</div>
+</div>
+<div class="masonry-item reveal">
+<img alt="Gallery image" class="w-full h-auto shadow-md grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd_naAwAmjPhIXyySxEURHJAXrEv21Pv0q21A3HlkLPsx45wE4G53rbdvfRkqkO6LTFufr-kTthpSvjBvAJb3-gobEXNvuV1eP7hvNxmHUXH36DD6NYVgh0IVSDXun92Lmv512Zdk5SxlOdvxk2ynUM-eILlRi6uziiov_pkG-FsrLs07SiwySnLJSOb9r9_F32RXVO7www05b2EV1vZYCQcFf69r5nwCABUqnBGN1Bkt6tdgF_NN3KpI498ZSyi7QJS3d2UufYJI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Gift Registry Section -->
+<section class="py-section-gap bg-surface-container-low overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile text-center">
+<div class="reveal">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.4em] text-secondary">A Gesture of Kindness</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mt-6 mb-12 italic">Gift Registry</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-20 max-w-2xl mx-auto opacity-80">
+                Your presence at our wedding is the greatest gift of all. However, should you wish to honor us with a gift, we have curated a selection of registries.
+            </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Home -->
+<div class="bg-surface p-12 border border-outline-variant/10 shadow-sm group hover:shadow-xl transition-all duration-500 text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">home</span>
+<h3 class="font-headline-sm italic mb-4">Our First Home</h3>
+<p class="font-body-md text-on-surface-variant mb-10 text-sm">Help us build our sanctuary with curated essentials.</p>
+<a class="inline-block py-4 px-8 border border-primary text-primary font-label-caps text-[11px] tracking-widest uppercase hover:bg-primary hover:text-on-primary transition-all" href="#">View Selection</a>
+</div>
+<!-- Travel -->
+<div class="bg-surface p-12 border border-outline-variant/10 shadow-sm group hover:shadow-xl transition-all duration-500 text-center md:scale-105 z-10">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">flight_takeoff</span>
+<h3 class="font-headline-sm italic mb-4">Honeymoon Fund</h3>
+<p class="font-body-md text-on-surface-variant mb-10 text-sm">Contribute to our first adventure as a married couple.</p>
+<a class="inline-block py-4 px-10 bg-primary text-on-primary font-label-caps text-[11px] tracking-widest uppercase hover:bg-secondary transition-all" href="#">Contribute Online</a>
+</div>
+<!-- Charity -->
+<div class="bg-surface p-12 border border-outline-variant/10 shadow-sm group hover:shadow-xl transition-all duration-500 text-center">
+<span class="material-symbols-outlined text-4xl text-primary mb-6">volunteer_activism</span>
+<h3 class="font-headline-sm italic mb-4">Charitable Donation</h3>
+<p class="font-body-md text-on-surface-variant mb-10 text-sm">Join us in supporting the Willow Creek Wildlife Fund.</p>
+<a class="inline-block py-4 px-8 border border-primary text-primary font-label-caps text-[11px] tracking-widest uppercase hover:bg-primary hover:text-on-primary transition-all" href="#">Donate Now</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Guest Information Section -->
+<section class="py-section-gap bg-surface relative overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="text-center mb-32 reveal">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.4em] text-secondary">Guest Guide</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mt-6 italic">Stay &amp; Explore</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+<div class="reveal group">
+<div class="aspect-[4/3] overflow-hidden mb-8 shadow-lg">
+<img alt="Willow Creek Inn" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd_naAwAmjPhIXyySxEURHJAXrEv21Pv0q21A3HlkLPsx45wE4G53rbdvfRkqkO6LTFufr-kTthpSvjBvAJb3-gobEXNvuV1eP7hvNxmHUXH36DD6NYVgh0IVSDXun92Lmv512Zdk5SxlOdvxk2ynUM-eILlRi6uziiov_pkG-FsrLs07SiwySnLJSOb9r9_F32RXVO7www05b2EV1vZYCQcFf69r5nwCABUqnBGN1Bkt6tdgF_NN3KpI498ZSyi7QJS3d2UufYJI"/>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-2xl mt-1">hotel</span>
+<div>
+<h4 class="font-headline-sm italic mb-3">The Willow Creek Inn</h4>
+<p class="font-body-md text-on-surface-variant mb-6 text-sm">Reserved blocks available under Vane-Thorne.</p>
+<a class="font-label-caps text-[10px] uppercase text-secondary underline underline-offset-8 tracking-widest" href="#">Book Lodging</a>
+</div>
+</div>
+</div>
+<div class="reveal group">
+<div class="aspect-[4/3] overflow-hidden mb-8 shadow-lg">
+<img alt="Botanical Gardens" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6jg5rS3b1qNHTVcCuL5QvfZyxzZju-t5vOBW0dblmXuHJqbkgtInvB0AOat5o5Xz_sJlnHKE8IiRmgWxHy8ZsuWn-NP9uNuLlXTY1fKy5VNZMybgRCfvRSDP0fjL5YlFjq04Jvhw6QEIfSgNPCZZTD2BPVYPmwImY6jIM9QfzUeQIta9QLEUE06k7P5XgGPSuu_kU3wkZau4IVh12Uh5UpaEgAFbPQWzDdGAIw1II2UO-oX-Sr_xUV8FMfDvvNz7vyTZ7k6Lig9M"/>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-2xl mt-1">explore</span>
+<div>
+<h4 class="font-headline-sm italic mb-3">Local Gardens</h4>
+<p class="font-body-md text-on-surface-variant mb-6 text-sm">Wander through the Victorian rose gardens.</p>
+<a class="font-label-caps text-[10px] uppercase text-secondary underline underline-offset-8 tracking-widest" href="#">Explore More</a>
+</div>
+</div>
+</div>
+<div class="reveal group">
+<div class="aspect-[4/3] overflow-hidden mb-8 shadow-lg">
+<img alt="Coffee Shop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1.5s]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1iPhonye1fEk29OChvpvnHZb4QtrcLlkp_bau7BbmX32ump3EUOp4j4MB682NydxYhE1Zvx7DVomTvFiXei0sMIuNfvf30SuE1nYqWDSW2LiOvx-x3yryStB_Dv4Hye0V8y6YFBDLxqFmVGkIUkZ9wq3j8L3s1O9jrwHPk-f2jFVeFk95w9zMD28dd788JQRBaARPGm6Pf2MZ0m0fd0rsbAksFoqqSwnxAq6aUuIFD5nZepyXnf9FK4fALFTRC7nRMnngsjuCN34"/>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary text-2xl mt-1">coffee</span>
+<div>
+<h4 class="font-headline-sm italic mb-3">The Roastery</h4>
+<p class="font-body-md text-on-surface-variant mb-6 text-sm">Julian's favorite espresso on Main Street.</p>
+<a class="font-label-caps text-[10px] uppercase text-secondary underline underline-offset-8 tracking-widest" href="#">Our Guide</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Messages Wall Section -->
+<section class="py-section-gap bg-surface-container-high/50 overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile">
+<div class="text-center mb-24 reveal">
+<span class="font-label-caps text-label-caps uppercase tracking-[0.4em] text-secondary">Well Wishes</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mt-6 italic">A Wall of Love</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+<div class="bg-surface p-10 border-t-4 border-primary shadow-sm hover:translate-y-[-5px] transition-transform">
+<p class="font-body-md italic mb-6 text-on-surface-variant">"So incredibly happy for you two. From Soho to forever! Can't wait to celebrate."</p>
+<p class="font-label-caps text-[10px] uppercase tracking-widest text-primary">— Sarah &amp; David</p>
+</div>
+<div class="bg-surface p-10 border-t-4 border-secondary/40 shadow-sm hover:translate-y-[-5px] transition-transform">
+<p class="font-body-md italic mb-6 text-on-surface-variant">"To the most beautiful couple. May your life together be as radiant as your wedding day."</p>
+<p class="font-label-caps text-[10px] uppercase tracking-widest text-primary">— Aunt Margaret</p>
+</div>
+<div class="bg-surface p-10 border-t-4 border-primary shadow-sm hover:translate-y-[-5px] transition-transform">
+<p class="font-body-md italic mb-6 text-on-surface-variant">"Finally! So glad I was there for that rainy Soho afternoon. Love you guys!"</p>
+<p class="font-label-caps text-[10px] uppercase tracking-widest text-primary">— Leo</p>
+</div>
+<div class="bg-surface p-10 border-t-4 border-secondary/40 shadow-sm hover:translate-y-[-5px] transition-transform">
+<p class="font-body-md italic mb-6 text-on-surface-variant">"A match truly made in heaven. Here's to many more adventures together."</p>
+<p class="font-label-caps text-[10px] uppercase tracking-widest text-primary">— The Rossi Family</p>
+</div>
+<div class="bg-surface p-10 border-t-4 border-primary shadow-sm hover:translate-y-[-5px] transition-transform">
+<p class="font-body-md italic mb-6 text-on-surface-variant">"Counting down the days! Requesting 'At Last' by Etta James for the dance floor!"</p>
+<p class="font-label-caps text-[10px] uppercase tracking-widest text-primary">— Chloe V.</p>
+</div>
+<div class="bg-surface-container-low flex items-center justify-center border-2 border-dashed border-outline-variant/30 group cursor-pointer">
+<a class="text-center p-8" href="#rsvp">
+<span class="material-symbols-outlined text-4xl text-primary/40 group-hover:scale-110 transition-transform block mb-4">add_comment</span>
+<p class="font-label-caps text-[11px] uppercase tracking-widest text-secondary">Add Your Message</p>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- RSVP Section -->
+<section class="py-section-gap bg-surface" id="rsvp">
+<div class="max-w-4xl mx-auto px-margin-mobile">
+<div class="reveal bg-surface-container-lowest p-6 sm:p-10 md:p-32 shadow-[0_80px_160px_rgba(102,93,83,0.08)] border border-outline-variant/10 relative overflow-hidden rounded-2xl sm:rounded-[2rem]">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 -mr-32 -mt-32 rounded-full blur-3xl"></div>
+<div class="text-center mb-12 sm:mb-16 md:mb-24 relative z-10">
+<span class="material-symbols-outlined text-5xl sm:text-6xl md:text-7xl text-primary mb-6 sm:mb-10 opacity-60" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="font-display-lg text-headline-md md:text-display-lg-mobile mb-6 italic">Will You Join Us?</h2>
+<p class="font-body-lg text-body-lg text-secondary italic tracking-wide">Kindly respond by the first of August</p>
+</div>
+<form class="space-y-10 sm:space-y-16 relative z-10" id="rsvp-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
+<div class="space-y-4 group">
+<label class="font-label-caps text-[11px] uppercase text-outline tracking-[0.2em] block transition-colors group-focus-within:text-primary" for="full-name">Full Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all py-4 px-0 placeholder:text-outline-variant/30 text-lg font-headline-sm italic" id="full-name" name="fullName" placeholder="Enter your name" required type="text"/>
+</div>
+<div class="space-y-4 group">
+<label class="font-label-caps text-[11px] uppercase text-outline tracking-[0.2em] block transition-colors group-focus-within:text-primary" for="guest-name">Guest Name (Optional)</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all py-4 px-0 placeholder:text-outline-variant/30 text-lg font-headline-sm italic" id="guest-name" name="guestName" placeholder="Plus one name" type="text"/>
+</div>
+</div>
+<div class="space-y-10">
+<p class="font-label-caps text-[11px] uppercase text-outline tracking-[0.3em] text-center">Your Attendance</p>
+<div class="flex flex-col sm:flex-row gap-4 sm:gap-8">
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="attendance" required type="radio" value="yes"/>
+<div class="text-center py-5 sm:py-8 border border-outline-variant/50 peer-checked:bg-primary peer-checked:text-on-primary peer-checked:border-primary transition-all font-label-caps text-[12px] sm:text-[13px] tracking-[0.2em] sm:tracking-widest uppercase hover:bg-surface-container-low">Joyfully Accept</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="attendance" type="radio" value="no"/>
+<div class="text-center py-5 sm:py-8 border border-outline-variant/50 peer-checked:bg-surface-variant peer-checked:text-on-surface-variant peer-checked:border-outline transition-all font-label-caps text-[12px] sm:text-[13px] tracking-[0.2em] sm:tracking-widest uppercase hover:bg-surface-container-low">Regretfully Decline</div>
+</label>
+</div>
+</div>
+<div class="space-y-4 group">
+<label class="font-label-caps text-[11px] uppercase text-outline tracking-[0.2em] block transition-colors group-focus-within:text-primary" for="guest-message">Message or Song Request</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-all py-6 px-0 placeholder:text-outline-variant/30 text-lg font-body-md" id="guest-message" name="message" placeholder="Share your well wishes for the couple..." rows="3"></textarea>
+</div>
+<div class="rounded-2xl bg-primary-container/30 px-4 py-4 text-sm text-on-surface-variant hidden" id="rsvp-status" role="status"></div>
+<div class="pt-4 sm:pt-10 md:pt-16 text-center">
+<button class="inline-block px-10 sm:px-16 md:px-24 py-5 sm:py-6 md:py-8 bg-primary text-on-primary font-label-caps text-[12px] sm:text-[13px] uppercase tracking-[0.35em] sm:tracking-[0.5em] hover:bg-secondary transition-all shadow-xl hover:shadow-2xl active:scale-[0.98] w-full md:w-auto" type="submit">
+                        Send RSVP
+                    </button>
+</div>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface py-24 md:py-40 border-t border-outline-variant/10 footer-safe-space">
+<div class="flex flex-col items-center text-center px-margin-mobile">
+<h2 class="font-display-lg text-headline-md mb-8 italic">Evelyn &amp; Julian</h2>
+<div class="botanical-divider !my-10 max-w-[240px]">
+<div class="botanical-line"></div>
+<span class="material-symbols-outlined text-primary/50 text-2xl">eco</span>
+<div class="botanical-line"></div>
+</div>
+<p class="font-label-caps text-secondary/70 mb-8 md:mb-16 tracking-[0.4em] uppercase text-xs">09.14.2024 - Willow Creek, New York</p>
+<p class="font-label-caps text-[9px] tracking-[0.3em] text-outline uppercase opacity-40">Crafted with Love - &copy; 2024</p>
+</div>
+</footer>
+<nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 border-t border-outline-variant/20 bg-white/85 backdrop-blur-md shadow-[0_-16px_40px_rgba(102,93,83,0.12)] md:hidden">
+<div class="grid grid-cols-4 gap-1 px-2 py-2 text-center">
+<a class="rounded-2xl px-2 py-3 text-[10px] uppercase tracking-[0.22em] text-secondary transition hover:bg-primary-container/70" href="#home">Home</a>
+<a class="rounded-2xl px-2 py-3 text-[10px] uppercase tracking-[0.22em] text-secondary transition hover:bg-primary-container/70" href="#timeline">Plan</a>
+<a class="rounded-2xl px-2 py-3 text-[10px] uppercase tracking-[0.22em] text-secondary transition hover:bg-primary-container/70" href="#events">Venue</a>
+<a class="rounded-2xl bg-primary px-2 py-3 text-[10px] uppercase tracking-[0.22em] text-on-primary transition hover:bg-secondary" href="#rsvp">RSVP</a>
+</div>
+</nav>
+<script>
+    const reveals = document.querySelectorAll('.reveal');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('active'));
+    } else {
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        reveals.forEach((el) => observer.observe(el));
+    }
+
+    document.querySelectorAll('img').forEach((img, index) => {
+        img.loading = index < 2 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+    });
+
+    const heroGradient = document.querySelector('.hero-gradient');
+    if (heroGradient && !prefersReducedMotion) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            heroGradient.style.opacity = Math.min(1, 0.2 + (scrolled / 1000));
+        }, { passive: true });
+    }
+
+    const rsvpForm = document.getElementById('rsvp-form');
+    const rsvpStatus = document.getElementById('rsvp-status');
+
+    if (rsvpForm && rsvpStatus) {
+        const savedRsvp = window.localStorage.getItem('wedding-rsvp');
+
+        if (savedRsvp) {
+            rsvpStatus.textContent = 'Your RSVP was already saved on this device. You can update it anytime and send again.';
+            rsvpStatus.classList.remove('hidden');
+        }
+
+        rsvpForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            const formData = new FormData(rsvpForm);
+            const fullName = String(formData.get('fullName') || '').trim();
+            const attendance = String(formData.get('attendance') || '').trim();
+            const guestName = String(formData.get('guestName') || '').trim();
+            const message = String(formData.get('message') || '').trim();
+
+            if (!fullName || !attendance) {
+                rsvpStatus.textContent = 'Please complete your name and choose whether you can attend before sending.';
+                rsvpStatus.classList.remove('hidden');
+                return;
+            }
+
+            const payload = {
+                fullName,
+                guestName,
+                attendance,
+                message,
+                savedAt: new Date().toISOString()
+            };
+
+            window.localStorage.setItem('wedding-rsvp', JSON.stringify(payload));
+
+            rsvpStatus.textContent = attendance === 'yes'
+                ? 'Thank you, ' + fullName + '. Your RSVP has been saved. We cannot wait to celebrate with you.'
+                : 'Thank you, ' + fullName + '. Your RSVP has been saved, and we appreciate you letting us know.';
+            rsvpStatus.classList.remove('hidden');
+            rsvpForm.reset();
+        });
+    }
+</script>
+</body></html>
